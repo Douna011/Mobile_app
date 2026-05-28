@@ -41,7 +41,7 @@ class _LoginPageState extends State<LoginPage> {
                     decoration: const InputDecoration(
                       labelText: 'Email',
                       prefixIcon: Icon(Icons.email),
-                      
+
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(12)),
                         borderSide: BorderSide(color: Colors.blue),
@@ -90,7 +90,18 @@ class _LoginPageState extends State<LoginPage> {
                   ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        Navigator.pushReplacementNamed(context, '/home');
+                        // Show success message
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Login successful'),
+                            duration: Duration(seconds: 2),
+                          ),
+                        );
+
+                        // Wait 2 seconds then navigate
+                        Future.delayed(const Duration(seconds: 2), () {
+                          Navigator.pushReplacementNamed(context, '/home');
+                        });
                       }
                     },
                     style: ElevatedButton.styleFrom(
